@@ -6,3 +6,4 @@ Mostra il codice di condotta e, sotto, il pulsante "Accetto il codice di condott
 - `index.html`: la pagina (HTML e CSS, più un piccolo script per il messaggio del pulsante).
 - `logo.png`: logo Balticinum.
 - `qr.png`, `qr.svg`: QR code che punta a https://balticinum.github.io/codice-di-condotta/ (l'indirizzo funziona quando GitHub Pages è attivo, cioè con il repo pubblico).
+- `qr-locandina.png`: QR con grafica (1080×1350) da condividere o stampare; sorgente in `sorgenti/qr-locandina.html`.
