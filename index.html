@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Codice di condotta · Laboratorio di Danze popolari · Balticinum</title>
+<meta name="description" content="Prima di entrare nel gruppo WhatsApp del laboratorio di Danze popolari Balticinum.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#14121f;--paper:#fff8ec;--orange:#ff5a2e;--lime:#c8f53a;--pink:#ff92cf;--cobalt:#2633d9;--green:#0f7a52;
+  --f-display:"Unbounded",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{min-height:100%;overflow-x:clip}
+body{margin:0;background:var(--cobalt);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:hidden}
+main{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:22px 22px 26px;display:flex;flex-direction:column;gap:16px;isolation:isolate;overflow:hidden}
+main::before,main::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+main::before{width:300px;height:300px;right:-130px;top:-90px;background:var(--pink)}
+main::after{width:240px;height:240px;left:-120px;bottom:-70px;background:var(--lime)}
+.top{display:flex;align-items:center;gap:14px}
+.logo{display:block;flex:none;clip-path:circle(44% at 50% 50%);width:86px;height:86px;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.brand{font-family:var(--f-display);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(2rem,9vw,2.8rem);line-height:.98;letter-spacing:-.02em;margin:0}
+h1 em{font-style:normal;color:var(--lime)}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:18px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.2deg)}
+.card p{margin:0;font-size:1rem}
+.card b{font-weight:800}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chips h2{font-family:var(--f-display);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 5px}
+.chips ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-weight:800;font-size:.85rem;padding:5px 11px;border-radius:999px}
+.yes li{background:var(--lime);color:var(--ink)}
+.no li{background:var(--ink);color:var(--paper);text-decoration:line-through;text-decoration-thickness:2px}
+.spacer{flex:1}
+.btn{display:block;text-align:center;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:1.05rem;line-height:1.2;
+  background:var(--orange);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:18px 22px;box-shadow:5px 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
+.small{font-size:.8rem;opacity:.8;text-align:center;margin:0}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img class="logo" src="logo.png" alt="Balticinum"><div class="brand">Balticinum<br>Laboratorio di<br>Danze popolari</div></div>
+  <h1>Prima di entrare nel <em>gruppo</em></h1>
+
+  <div class="card">
+    <p>Questa chat è dedicata <b>SOLO</b> al laboratorio di Danze popolari. Ci servirà per accordarci per le lezioni, per condividere materiali, ascolti, consigli, concerti, macchinate, trasferte, festival... tutto a tema <b>BALLO</b>. Quindi no politica, no pubblicità d'altro, no gattini (comunque bellissimi) 😸</p>
+  </div>
+
+  <div class="chips">
+    <div class="yes"><h2>Sì</h2><ul><li>Lezioni</li><li>Materiali</li><li>Ascolti</li><li>Consigli</li><li>Concerti</li><li>Macchinate</li><li>Trasferte</li><li>Festival</li></ul></div>
+    <div class="no"><h2>No</h2><ul><li>Politica</li><li>Pubblicità d'altro</li><li>Gattini 😸</li></ul></div>
+  </div>
+
+  <div class="spacer"></div>
+  <a class="btn" id="ok" href="#">Accetto il codice di condotta</a>
+  <p class="small" id="msg">Versione di prova: il pulsante non porta ancora al gruppo.</p>
+</main>
+<script>
+/* versione di prova: nessun link al gruppo */
+document.getElementById("ok").addEventListener("click",function(e){e.preventDefault();var m=document.getElementById("msg");m.textContent="Grazie! Questa è una prova: qui si aprirà il gruppo WhatsApp.";m.style.opacity=1;m.style.fontWeight=800});
+</script>
+</body>
+</html>
