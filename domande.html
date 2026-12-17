@@ -83,7 +83,7 @@ h1 em{font-style:normal;color:var(--lime)}
   <p class="small" id="msg">Versione di prova: il pulsante non porta ancora al gruppo.</p>
 </main>
 <script>
-/* 20 domande: ogni volta ne escono 3 a caso, sempre 2 "ok" e 1 "non ok" */
+/* 20 domande: ogni volta ne escono 3 a caso, sempre 1 "ok" e 2 "non ok" */
 var OK=[
  ["Pubblicare la locandina di un festival folk?","Festival = ballo. Vai pure!"],
  ["Cercare un passaggio in macchina per un bal fuori città?","Le macchinate sono sacre."],
@@ -111,7 +111,7 @@ var NO=[
 function pick(a,n){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
 function esc(t){return t.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function deal(){
-  var set=pick(OK,2).map(function(q){return {q:q[0],why:q[1],ok:true}}).concat(pick(NO,1).map(function(q){return {q:q[0],why:q[1],ok:false}}));
+  var set=pick(OK,1).map(function(q){return {q:q[0],why:q[1],ok:true}}).concat(pick(NO,2).map(function(q){return {q:q[0],why:q[1],ok:false}}));
   set=pick(set,3);
   var box=document.getElementById("qs");box.innerHTML="";
   set.forEach(function(d){
