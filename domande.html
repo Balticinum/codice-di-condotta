@@ -55,8 +55,11 @@ h1 em{font-style:normal;color:var(--lime)}
 .btn{display:block;text-align:center;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:1.05rem;line-height:1.2;
   background:var(--orange);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:18px 22px;box-shadow:5px 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.locked{background:#8a8fb8;color:rgba(20,18,31,.6);box-shadow:none;cursor:not-allowed}
+.btn.locked::before{content:"🔒 "}
+.btn.locked:active{transform:none}
 .btn:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
-.small{font-size:.8rem;opacity:.8;text-align:center;margin:0}
+.small{font-size:.8rem;text-align:center;margin:0;align-self:center;background:rgba(20,18,31,.7);color:var(--paper);padding:6px 12px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}}
 </style>
 </head>
@@ -116,18 +119,34 @@ function deal(){
     el.innerHTML='<p>È ok '+esc(d.q.charAt(0).toLowerCase()+d.q.slice(1))+'</p><div class="row"><button class="y" type="button">✅ Ok</button><button class="n" type="button">🚫 Non ok</button></div><p class="res" hidden></p>';
     el.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
       var saysOk=b.classList.contains("y"),right=saysOk===d.ok;
-      el.classList.add(right?"good":"bad");b.classList.add("pick");
-      el.querySelectorAll("button").forEach(function(x){x.disabled=true});
       var r=el.querySelector(".res");r.hidden=false;
-      r.innerHTML="<b>"+(right?"Esatto!":"Eh no!")+"</b> "+(d.ok?"È ok. ":"Non è ok. ")+esc(d.why);
+      el.classList.remove("good","bad");el.classList.add(right?"good":"bad");
+      el.querySelectorAll("button").forEach(function(x){x.classList.remove("pick")});b.classList.add("pick");
+      if(right){
+        el.querySelectorAll("button").forEach(function(x){x.disabled=true});
+        el.dataset.done="1";
+        r.innerHTML="<b>Esatto!</b> "+(d.ok?"È ok. ":"Non è ok. ")+esc(d.why);
+      }else{
+        b.disabled=true;
+        r.innerHTML="<b>Eh no!</b> "+(d.ok?"È ok. ":"Non è ok. ")+esc(d.why)+" Riprova con l'altra risposta.";
+      }
+      gate();
     })});
     box.appendChild(el);
   });
+  gate();
+}
+/* il pulsante "Accetto" si sblocca solo quando tutte e 3 le risposte sono giuste */
+function gate(){
+  var done=document.querySelectorAll("#qs .q[data-done]").length,open=done===3,btn=document.getElementById("ok"),m=document.getElementById("msg");
+  btn.classList.toggle("locked",!open);btn.setAttribute("aria-disabled",open?"false":"true");
+  m.style.fontWeight="";m.style.opacity="";
+  m.textContent=open?"Versione di prova: il pulsante non porta ancora al gruppo.":"Rispondi bene a tutte e 3 le domande per sbloccare il pulsante ("+done+"/3).";
 }
 deal();
 document.getElementById("again").addEventListener("click",deal);
 /* versione di prova: nessun link al gruppo */
-document.getElementById("ok").addEventListener("click",function(e){e.preventDefault();var m=document.getElementById("msg");m.textContent="Grazie! Questa è una prova: qui si aprirà il gruppo WhatsApp.";m.style.opacity=1;m.style.fontWeight=800});
+document.getElementById("ok").addEventListener("click",function(e){e.preventDefault();if(this.classList.contains("locked")){var q=document.querySelector("#qs .q:not([data-done])");if(q)q.scrollIntoView({behavior:"smooth",block:"center"});return}var m=document.getElementById("msg");m.textContent="Grazie! Questa è una prova: qui si aprirà il gruppo WhatsApp.";m.style.opacity=1;m.style.fontWeight=800});
 </script>
 </body>
 </html>
